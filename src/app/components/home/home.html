@@ -1,0 +1,169 @@
+<div class="home-container">
+  <!-- 1. Hero Banner -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1 class="fade-in">Tus compras ahora valen más. <br><span>¡Bienvenido a nuestro Programa de Recompensas!</span></h1>
+        <p class="fade-in-delay">Porque valoramos tu preferencia, hemos creado un espacio donde cada pedido te acerca a tu próximo premio. Acumula puntos, llena tu barra de progreso y canjea tus productos favoritos totalmente gratis.</p>
+        <div class="hero-actions fade-in-delay-2">
+          <button class="btn-primary" routerLink="/register">¡Únete gratis y empieza a sumar!</button>
+          <button class="btn-outline" routerLink="/register">Quiero crear mi cuenta</button>
+        </div>
+      </div>
+      <div class="hero-visual fade-in-right">
+        <div class="hero-image-container">
+          <img src="hero_rewards_banner_1778086919696.png" alt="Rewards Hero">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ¿Cómo funciona? -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>¿Cómo funciona?</h2>
+        <p>El proceso es sencillo, transparente y diseñado para ti.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3>Paso 1: Compra y Gana</h3>
+          <p>Realiza tus pedidos con normalidad a través de nuestra plataforma. Cada compra suma puntos automáticamente.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+          </div>
+          <h3>Paso 2: Sigue tu Progreso</h3>
+          <p>Navega por nuestro catálogo. Cada producto tiene un marcador dinámico que muestra tu porcentaje de avance.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4Z"/></svg>
+          </div>
+          <h3>Paso 3: ¡Canjea y Disfruta!</h3>
+          <p>¿Tu barra llegó al 100%? ¡Felicidades! Con un clic, convierte tus puntos en recompensas reales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Beneficios -->
+  <section class="benefits">
+    <div class="container benefits-layout">
+      <div class="benefits-text">
+        <h2>¿Por qué te encantará nuestro programa?</h2>
+        <ul class="benefits-list">
+          <li>
+            <span class="check-icon">✓</span>
+            <div>
+              <strong>Metas claras:</strong> Sin letras pequeñas. Sabes exactamente cuántos puntos necesitas.
+            </div>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <div>
+              <strong>Catálogo exclusivo:</strong> Acceso a productos seleccionados especialmente para ti.
+            </div>
+          </li>
+          <li>
+            <span class="check-icon">✓</span>
+            <div>
+              <strong>Control total:</strong> Desde tu panel personal podrás ver tu saldo e historial en tiempo real.
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="benefits-visual">
+        <div class="mockup-container">
+          <div class="progress-demo">
+            <span>Meta: Audífonos Pro</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 75%;"></div>
+            </div>
+            <div class="progress-labels">
+              <span>750 / 1000 pts</span>
+              <span>75%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Carrusel de Premios Destacados -->
+  <section class="featured-rewards">
+    <div class="container">
+      <div class="section-header">
+        <h2>Premios Destacados</h2>
+        <p>Ver lo que puedes ganar es el mayor incentivo. Aquí algunos de los favoritos.</p>
+      </div>
+      <div class="rewards-carousel">
+        <div class="reward-card" *ngFor="let reward of featuredRewards">
+          <div class="reward-image">
+            <img [src]="reward.image" [alt]="reward.title">
+          </div>
+          <div class="reward-info">
+            <h3>{{reward.title}}</h3>
+            <span class="reward-pts">{{reward.points}}</span>
+            <button class="btn-reward">Ver detalles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Preguntas Frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let faq of faqs; let i = index" (click)="toggleFaq(i)">
+          <div class="faq-question" [class.active]="faq.open">
+            {{faq.question}}
+            <span class="faq-toggle">{{faq.open ? '−' : '+'}}</span>
+          </div>
+          <div class="faq-answer" [class.show]="faq.open">
+            <p>{{faq.answer}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Testimonios -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>"¡Excelente programa, ya canjeé mi primer artículo y fue rapidísimo!"</p>
+          <div class="testimonial-user">
+            <div class="user-avatar">JD</div>
+            <span>Juan Delgado</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"Me encanta ver cómo sube mi barra de progreso. ¡Es adictivo!"</p>
+          <div class="testimonial-user">
+            <div class="user-avatar">MC</div>
+            <span>Maria Castro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA -->
+  <section class="footer-cta">
+    <div class="container">
+      <h2>¿Listo para empezar a ganar?</h2>
+      <button class="btn-primary large" routerLink="/register">Crear mi cuenta ahora</button>
+    </div>
+  </section>
+</div>

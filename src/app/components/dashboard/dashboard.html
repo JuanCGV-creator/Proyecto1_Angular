@@ -1,0 +1,68 @@
+<app-sidebar></app-sidebar>
+
+<div class="main-content">
+  <div class="dashboard-container animate-fade">
+    <header class="header">
+      <div>
+        <h1 style="font-size: 1.8rem; font-weight: 700;">Panel de Control</h1>
+        <p style="color: var(--text-muted);">Bienvenido de nuevo al sistema B2B</p>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <!-- ... stats ... -->
+      <div class="stat-card glass">
+        <div class="stat-value">{{ stats.totalClients }}</div>
+        <div class="stat-label">Clientes Totales</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-value">{{ stats.totalProducts }}</div>
+        <div class="stat-label">Productos</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-value">{{ stats.activeSubscriptions }}</div>
+        <div class="stat-label">Suscripciones</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-value">{{ stats.revenue }}</div>
+        <div class="stat-label">Ingresos</div>
+      </div>
+    </div>
+
+    <div class="glass" style="padding: 30px; overflow-x: auto;">
+      <h2 style="margin-bottom: 24px; font-size: 1.2rem; font-weight: 600;">Listado de Clientes Externos</h2>
+      <table class="client-table">
+        <!-- ... table ... -->
+        <thead>
+          <tr>
+            <th>Empresa</th>
+            <th>Contacto</th>
+            <th>Email</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let client of clients">
+            <td>{{ client.empresa }}</td>
+            <td>{{ client.nombre }}</td>
+            <td>{{ client.email }}</td>
+            <td>
+              <span [style.color]="client.estado === 'Activo' ? 'var(--success)' : 'var(--error)'">
+                ● {{ client.estado || 'Activo' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">Ver Detalles</button>
+            </td>
+          </tr>
+          <tr *ngIf="clients.length === 0">
+            <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+              No hay clientes registrados en el sistema.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

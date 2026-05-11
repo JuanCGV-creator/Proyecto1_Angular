@@ -1,0 +1,24 @@
+<nav class="sidebar glass">
+  <div class="logo">
+    B2B System
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span>Dashboard</span>
+    </a>
+    <a routerLink="/products" routerLinkActive="active" class="nav-item">
+      <span>Productos</span>
+    </a>
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span>Clientes</span>
+    </a>
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span>Ventas</span>
+    </a>
+  </div>
+
+  <div (click)="onLogout()" class="logout-btn">
+    <span>Cerrar Sesión</span>
+  </div>
+</nav>

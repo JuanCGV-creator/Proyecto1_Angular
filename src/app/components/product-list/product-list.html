@@ -1,0 +1,116 @@
+<app-sidebar></app-sidebar>
+
+<div class="main-content">
+  <div class="product-container animate-fade">
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+      <div>
+        <h1 style="font-size: 2rem; font-weight: 700;">Catálogo de Productos</h1>
+        <p style="color: var(--text-muted);">Gestiona el inventario de tu bodega</p>
+      </div>
+      <button (click)="openCreateModal()" class="btn-primary">+ Nuevo Producto</button>
+    </header>
+
+    <div class="filters glass" style="padding: 20px;">
+      <!-- ... filters ... -->
+      <div class="input-group" style="flex: 1; margin-bottom: 0;">
+        <input type="text" [(ngModel)]="search" (input)="onFilter()" placeholder="Buscar por nombre o código...">
+      </div>
+      <div class="input-group" style="width: 200px; margin-bottom: 0;">
+        <select [(ngModel)]="selectedCategory" (change)="onFilter()" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white; outline: none;">
+          <option value="todas">Todas las categorías</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div *ngFor="let product of products" class="product-card glass">
+        <!-- ... card content ... -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <span class="stock-badge" [ngClass]="product.stock <= product.stock_minimo ? 'stock-low' : 'stock-ok'">
+            Stock: {{ product.stock }}
+          </span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">#{{ product.codigo_producto }}</span>
+        </div>
+        
+        <h3 style="margin-top: 15px; font-size: 1.2rem;">{{ product.nombre_producto }}</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px; height: 40px; overflow: hidden;">
+          {{ product.descripcion }}
+        </p>
+
+        <div class="product-price">${{ product.precio }}</div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button (click)="openEditModal(product)" class="btn-primary" style="flex: 1; padding: 8px;">Editar</button>
+          <button (click)="onAnnul(product.id_producto)" class="btn-primary" style="background: rgba(239, 68, 68, 0.1); color: var(--error); box-shadow: none; padding: 8px;">
+            Anular
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="products.length === 0" class="glass" style="grid-column: 1 / -1; padding: 60px; text-align: center; color: var(--text-muted);">
+        No se encontraron productos con los filtros aplicados.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Crear/Editar (Simple para este ejemplo) -->
+<div *ngIf="isModalOpen" class="modal-overlay glass">
+  <div class="modal-content glass animate-fade" style="background: var(--bg-dark); max-width: 600px; width: 90%; padding: 40px; border-radius: 24px;">
+    <h2 style="margin-bottom: 30px;">{{ editingProduct ? 'Editar' : 'Nuevo' }} Producto</h2>
+    
+    <form (ngSubmit)="onSave()">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="input-group">
+          <label>Nombre</label>
+          <input type="text" name="nombre_producto" [(ngModel)]="currentProduct.nombre_producto" required>
+        </div>
+        <div class="input-group">
+          <label>Código</label>
+          <input type="text" name="codigo_producto" [(ngModel)]="currentProduct.codigo_producto" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Descripción</label>
+        <textarea name="descripcion" [(ngModel)]="currentProduct.descripcion" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white; min-height: 100px;"></textarea>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+        <div class="input-group">
+          <label>Precio</label>
+          <input type="number" name="precio" [(ngModel)]="currentProduct.precio" required>
+        </div>
+        <div class="input-group">
+          <label>Stock</label>
+          <input type="number" name="stock" [(ngModel)]="currentProduct.stock" required>
+        </div>
+        <div class="input-group">
+          <label>Cat.</label>
+          <input type="text" name="categoria" [(ngModel)]="currentProduct.categoria">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 15px; margin-top: 30px;">
+        <button type="submit" class="btn-primary" style="flex: 1;">Guardar</button>
+        <button type="button" (click)="closeModal()" class="btn-primary" style="background: rgba(255,255,255,0.1); color: white; box-shadow: none;">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+</style>
